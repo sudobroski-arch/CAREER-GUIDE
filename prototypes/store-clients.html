@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GasChap - Customer Insights</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 min-h-screen flex">
+
+    <!-- Sidebar Wrapper -->
+    <aside class="w-64 bg-gray-900 text-white hidden md:flex flex-col fixed h-full z-30">
+        <!-- ... Header ... -->
+        <div class="h-16 flex items-center px-6 border-b border-gray-800">
+            <div class="flex items-center space-x-2">
+                <div class="bg-orange-500 p-1.5 rounded-lg">
+                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                    </svg>
+                </div>
+                <span class="font-bold text-lg tracking-tight">GasChap <span
+                        class="text-xs font-normal opacity-50">Store</span></span>
+            </div>
+        </div>
+        <nav class="flex-1 px-4 py-6 space-y-1">
+            <a href="store-dashboard.html"
+                class="flex items-center px-4 py-3 text-gray-400 hover:bg-gray-800 hover:text-white rounded-lg group transition-colors">
+                <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z">
+                    </path>
+                </svg>
+                <span class="font-medium">Dashboard</span>
+            </a>
+            <a href="store-clients.html"
+                class="flex items-center px-4 py-3 bg-gray-800 text-white rounded-lg group transition-colors">
+                <svg class="w-5 h-5 mr-3 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z">
+                    </path>
+                </svg>
+                <span class="font-medium">Customers</span>
+            </a>
+            <a href="store-dashboard.html"
+                class="mt-4 flex items-center px-4 text-xs text-gray-500 hover:text-white">&larr; Back to Dashboard</a>
+        </nav>
+    </aside>
+
+    <div class="flex-1 md:ml-64 p-8">
+        <h2 class="text-2xl font-bold text-gray-900 mb-6">Customer Reviews & Insights</h2>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Reviews List -->
+            <div class="space-y-6">
+                <h3 class="font-bold text-gray-900 border-b border-gray-200 pb-2">Recent Reviews</h3>
+
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="flex items-center space-x-2">
+                            <span class="font-bold text-gray-900">Mary Wambui</span>
+                            <span class="text-gray-400 text-xs">• 2 hours ago</span>
+                        </div>
+                        <div class="flex text-yellow-400">
+                            ★★★★★
+                        </div>
+                    </div>
+                    <p class="text-gray-600 text-sm">"Very fast delivery, rider was polite. Gas cylinder was clean. Will
+                        order again!"</p>
+                    <div class="mt-4 flex space-x-3">
+                        <button class="text-xs text-blue-600 font-medium hover:underline">Reply</button>
+                        <button class="text-xs text-gray-400 hover:text-red-500">Report</button>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="flex items-center space-x-2">
+                            <span class="font-bold text-gray-900">Kevin O.</span>
+                            <span class="text-gray-400 text-xs">• Yesterday</span>
+                        </div>
+                        <div class="flex text-yellow-400">
+                            ★★★★<span class="text-gray-300">★</span>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 text-sm">"Good service but the app location was a bit off at first. Driver
+                        called to confirm."</p>
+                    <div class="mt-4 flex space-x-3">
+                        <button class="text-xs text-blue-600 font-medium hover:underline">Reply</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Top Customers -->
+            <div>
+                <h3 class="font-bold text-gray-900 border-b border-gray-200 pb-2 mb-6">Top Customers</h3>
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                    <table class="w-full text-sm text-left">
+                        <thead class="bg-gray-50 text-gray-500">
+                            <tr>
+                                <th class="px-6 py-3 font-medium">Customer</th>
+                                <th class="px-6 py-3 font-medium">Orders</th>
+                                <th class="px-6 py-3 font-medium">Total Spent</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-100">
+                            <tr>
+                                <td class="px-6 py-4 font-medium text-gray-900">John Doe</td>
+                                <td class="px-6 py-4">12</td>
+                                <td class="px-6 py-4 font-bold">KES 32,400</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 font-medium text-gray-900">Alice M.</td>
+                                <td class="px-6 py-4">8</td>
+                                <td class="px-6 py-4 font-bold">KES 18,500</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 font-medium text-gray-900">Restaurant X</td>
+                                <td class="px-6 py-4">5</td>
+                                <td class="px-6 py-4 font-bold">KES 150,000</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

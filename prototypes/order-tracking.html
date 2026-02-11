@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GasChap - Track Order</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100 min-h-screen pb-20">
+
+    <!-- Map Background Placeholder -->
+    <div class="fixed inset-0 z-0 bg-gray-300 flex items-center justify-center">
+        <span class="text-gray-500 font-bold text-xl tracking-widest opacity-50">GOOGLE MAP VIEW</span>
+        <!-- Simulated Route -->
+        <svg class="absolute inset-0 w-full h-full text-blue-500 opacity-30" fill="none" stroke="currentColor"
+            stroke-width="4">
+            <path d="M100 100 Q 200 400 300 300 T 500 500" stroke-dasharray="10 5" />
+        </svg>
+        <div class="absolute top-1/4 left-1/4 bg-white p-2 rounded-full shadow-lg border-2 border-orange-500 z-10">
+            Current Loc
+        </div>
+        <div
+            class="absolute bottom-1/3 right-1/4 bg-blue-600 text-white p-2 rounded-full shadow-lg z-10 w-8 h-8 flex items-center justify-center font-bold">
+            You
+        </div>
+    </div>
+
+    <!-- Top Floating Status -->
+    <div class="fixed top-4 left-4 right-4 z-10">
+        <div class="bg-white rounded-xl shadow-lg p-4 flex items-center space-x-4">
+            <a href="customer-app.html" class="bg-gray-100 p-2 rounded-full hover:bg-gray-200">
+                <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                </svg>
+            </a>
+            <div class="flex-1">
+                <p class="text-xs text-gray-500 uppercase font-bold">Arriving in</p>
+                <p class="text-xl font-bold text-gray-900">12 - 15 mins</p>
+            </div>
+            <div class="bg-green-50 text-green-700 px-3 py-1 rounded text-xs font-bold">
+                On Filter
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Sheet -->
+    <div
+        class="fixed bottom-0 left-0 right-0 z-20 bg-white rounded-t-3xl shadow-[0_-5px_20px_-5px_rgba(0,0,0,0.1)] p-6 transition-transform transform translate-y-0">
+        <!-- Handler -->
+        <div class="w-12 h-1 bg-gray-300 rounded-full mx-auto mb-6"></div>
+
+        <!-- Driver Info -->
+        <div class="flex items-center space-x-4 mb-6 border-b border-gray-100 pb-6">
+            <div class="w-14 h-14 bg-gray-200 rounded-full overflow-hidden border-2 border-white shadow-sm">
+                <!-- Placeholder for driver image -->
+                <svg class="w-full h-full text-gray-400" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                        d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z">
+                    </path>
+                </svg>
+            </div>
+            <div class="flex-1">
+                <h3 class="font-bold text-lg text-gray-900">James Kamau</h3>
+                <div class="flex items-center text-sm text-gray-500 space-x-2">
+                    <span class="text-yellow-500 font-bold">★ 4.9</span>
+                    <span>•</span>
+                    <span>TVS Motorcycle (KMD 123J)</span>
+                </div>
+            </div>
+            <a href="tel:+254700000000" class="bg-green-100 p-3 rounded-full text-green-600 hover:bg-green-200">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z">
+                    </path>
+                </svg>
+            </a>
+        </div>
+
+        <!-- Order Details Snippet -->
+        <div class="mb-6">
+            <h4 class="text-xs font-bold text-gray-400 uppercase mb-2">Order Details</h4>
+            <div class="flex justify-between items-center bg-gray-50 p-3 rounded-lg">
+                <span class="text-sm font-medium">1x 13kg Pro-Gas Refill</span>
+                <span class="text-sm font-bold">KES 2,600</span>
+            </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="grid grid-cols-2 gap-4">
+            <button class="w-full border border-gray-200 text-gray-700 font-bold py-3 rounded-xl hover:bg-gray-50">
+                Cancel
+            </button>
+            <button class="w-full bg-gray-900 text-white font-bold py-3 rounded-xl hover:bg-gray-800">
+                Support
+            </button>
+        </div>
+
+    </div>
+
+</body>
+
+</html>

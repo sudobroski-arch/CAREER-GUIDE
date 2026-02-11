@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GasChap - Driver Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 min-h-screen flex">
+
+    <!-- Sidebar Wrapper (Simplified for file conciseness, ideally this is a component) -->
+    <aside class="w-64 bg-gray-900 text-white hidden md:flex flex-col fixed h-full z-30">
+        <!-- ... Header ... -->
+        <div class="h-16 flex items-center px-6 border-b border-gray-800">
+            <div class="flex items-center space-x-2">
+                <div class="bg-orange-500 p-1.5 rounded-lg">
+                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                    </svg>
+                </div>
+                <span class="font-bold text-lg tracking-tight">GasChap <span
+                        class="text-xs font-normal opacity-50">Store</span></span>
+            </div>
+        </div>
+        <nav class="flex-1 px-4 py-6 space-y-1">
+            <a href="store-dashboard.html"
+                class="flex items-center px-4 py-3 text-gray-400 hover:bg-gray-800 hover:text-white rounded-lg group transition-colors">
+                <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z">
+                    </path>
+                </svg>
+                <span class="font-medium">Dashboard</span>
+            </a>
+            <a href="store-drivers.html"
+                class="flex items-center px-4 py-3 bg-gray-800 text-white rounded-lg group transition-colors">
+                <svg class="w-5 h-5 mr-3 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z">
+                    </path>
+                </svg>
+                <span class="font-medium">Drivers</span>
+            </a>
+            <a href="store-dashboard.html"
+                class="mt-4 flex items-center px-4 text-xs text-gray-500 hover:text-white">&larr; Back to Dashboard</a>
+        </nav>
+    </aside>
+
+    <div class="flex-1 md:ml-64 p-8">
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-2xl font-bold text-gray-900">Driver Management</h2>
+            <button
+                class="bg-gray-900 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-800 flex items-center">
+                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                </svg>
+                Add New Driver
+            </button>
+        </div>
+
+        <!-- Driver Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <!-- Active Driver -->
+            <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 relative overflow-hidden">
+                <div class="absolute top-0 right-0 p-4">
+                    <span
+                        class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                        Online
+                    </span>
+                </div>
+                <div class="flex items-center space-x-4 mb-4">
+                    <div class="w-16 h-16 bg-gray-200 rounded-full flex-shrink-0"></div>
+                    <div>
+                        <h3 class="font-bold text-gray-900 text-lg">James Kamau</h3>
+                        <p class="text-xs text-gray-500 font-medium">+254 712 345 678</p>
+                    </div>
+                </div>
+                <div class="space-y-2 text-sm text-gray-600 mb-6">
+                    <div class="flex justify-between">
+                        <span>Vehicle:</span>
+                        <span class="font-medium text-gray-900">TVS Motorcycle</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span>Plate:</span>
+                        <span class="font-medium text-gray-900">KMD 123J</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span>Success Rate:</span>
+                        <span class="font-bold text-green-600">98%</span>
+                    </div>
+                </div>
+                <div class="flex space-x-2">
+                    <button
+                        class="flex-1 border border-gray-300 text-gray-700 py-2 rounded-lg text-sm font-medium hover:bg-gray-50">View
+                        Logs</button>
+                    <button
+                        class="flex-1 bg-red-50 text-red-600 py-2 rounded-lg text-sm font-medium hover:bg-red-100">Suspend</button>
+                </div>
+            </div>
+
+            <!-- Offline Driver -->
+            <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 relative">
+                <div class="absolute top-0 right-0 p-4">
+                    <span
+                        class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800">
+                        Offline
+                    </span>
+                </div>
+                <div class="flex items-center space-x-4 mb-4 opacity-75">
+                    <div class="w-16 h-16 bg-gray-200 rounded-full flex-shrink-0"></div>
+                    <div>
+                        <h3 class="font-bold text-gray-900 text-lg">Peter Njoroge</h3>
+                        <p class="text-xs text-gray-500 font-medium">+254 7XX XXX XXX</p>
+                    </div>
+                </div>
+                <div class="space-y-2 text-sm text-gray-600 mb-6 opacity-75">
+                    <div class="flex justify-between">
+                        <span>Vehicle:</span>
+                        <span class="font-medium text-gray-900">Boxer</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span>Plate:</span>
+                        <span class="font-medium text-gray-900">KRA 456K</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span>Success Rate:</span>
+                        <span class="font-medium text-gray-900">92%</span>
+                    </div>
+                </div>
+                <div class="flex space-x-2">
+                    <button
+                        class="flex-1 border border-gray-300 text-gray-700 py-2 rounded-lg text-sm font-medium hover:bg-gray-50">View
+                        Logs</button>
+                    <button
+                        class="flex-1 bg-green-50 text-green-600 py-2 rounded-lg text-sm font-medium hover:bg-green-100">Activate</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</body>
+
+</html>

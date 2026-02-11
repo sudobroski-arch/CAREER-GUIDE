@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GasChap - Delivery History</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-900 text-white min-h-screen pb-20">
+
+    <!-- Header -->
+    <header class="p-4 border-b border-gray-800">
+        <h1 class="font-bold text-xl">Delivery History</h1>
+        <p class="text-sm text-gray-400">Total Energies Westlands</p>
+    </header>
+
+    <!-- Filter Tabs -->
+    <div class="px-4 py-3 flex space-x-2 border-b border-gray-800">
+        <button class="px-4 py-2 bg-orange-500 text-white rounded-lg text-sm font-medium">All</button>
+        <button
+            class="px-4 py-2 bg-gray-800 text-gray-400 rounded-lg text-sm font-medium hover:text-white">Today</button>
+        <button class="px-4 py-2 bg-gray-800 text-gray-400 rounded-lg text-sm font-medium hover:text-white">This
+            Week</button>
+    </div>
+
+    <!-- History List -->
+    <div class="p-4 space-y-3">
+        <!-- Completed Delivery -->
+        <div class="bg-gray-800 rounded-lg p-4">
+            <div class="flex justify-between items-start mb-3">
+                <div>
+                    <p class="font-bold text-lg">#ORD-3918</p>
+                    <p class="text-xs text-gray-400">Today, 3:45 PM</p>
+                </div>
+                <span class="bg-green-100 text-green-700 px-2 py-1 rounded text-xs font-bold">DELIVERED</span>
+            </div>
+            <div class="flex items-center justify-between text-sm">
+                <div>
+                    <p class="text-gray-400">1x 6kg Refill</p>
+                    <p class="text-gray-400">Lavington Estate</p>
+                </div>
+                <p class="font-bold text-green-400">+ KES 300</p>
+            </div>
+        </div>
+
+        <!-- Completed Delivery -->
+        <div class="bg-gray-800 rounded-lg p-4">
+            <div class="flex justify-between items-start mb-3">
+                <div>
+                    <p class="font-bold text-lg">#ORD-3915</p>
+                    <p class="text-xs text-gray-400">Today, 1:20 PM</p>
+                </div>
+                <span class="bg-green-100 text-green-700 px-2 py-1 rounded text-xs font-bold">DELIVERED</span>
+            </div>
+            <div class="flex items-center justify-between text-sm">
+                <div>
+                    <p class="text-gray-400">1x 13kg Refill</p>
+                    <p class="text-gray-400">Westlands Square</p>
+                </div>
+                <p class="font-bold text-green-400">+ KES 350</p>
+            </div>
+        </div>
+
+        <!-- Cancelled -->
+        <div class="bg-gray-800 rounded-lg p-4 opacity-60">
+            <div class="flex justify-between items-start mb-3">
+                <div>
+                    <p class="font-bold text-lg">#ORD-3912</p>
+                    <p class="text-xs text-gray-400">Yesterday, 6:00 PM</p>
+                </div>
+                <span class="bg-red-100 text-red-700 px-2 py-1 rounded text-xs font-bold">CANCELLED</span>
+            </div>
+            <div class="flex items-center justify-between text-sm">
+                <div>
+                    <p class="text-gray-400">Customer not available</p>
+                </div>
+                <p class="font-bold text-gray-400">KES 0</p>
+            </div>
+        </div>
+
+        <!-- More Deliveries -->
+        <div class="bg-gray-800 rounded-lg p-4">
+            <div class="flex justify-between items-start mb-3">
+                <div>
+                    <p class="font-bold text-lg">#ORD-3910</p>
+                    <p class="text-xs text-gray-400">Yesterday, 4:15 PM</p>
+                </div>
+                <span class="bg-green-100 text-green-700 px-2 py-1 rounded text-xs font-bold">DELIVERED</span>
+            </div>
+            <div class="flex items-center justify-between text-sm">
+                <div>
+                    <p class="text-gray-400">2x 13kg Refill</p>
+                    <p class="text-gray-400">Karen Shopping Centre</p>
+                </div>
+                <p class="font-bold text-green-400">+ KES 550</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav
+        class="fixed bottom-0 left-0 right-0 bg-gray-800 border-t border-gray-700 px-6 py-3 flex justify-around items-center z-30">
+        <a href="driver-app.html" class="flex flex-col items-center text-gray-400 hover:text-white">
+            <svg class="w-6 h-6 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2">
+                </path>
+            </svg>
+            <span class="text-xs font-medium">Jobs</span>
+        </a>
+        <a href="driver-earnings.html" class="flex flex-col items-center text-gray-400 hover:text-white">
+            <svg class="w-6 h-6 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z">
+                </path>
+            </svg>
+            <span class="text-xs font-medium">Earnings</span>
+        </a>
+        <a href="driver-history.html" class="flex flex-col items-center text-white">
+            <svg class="w-6 h-6 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            <span class="text-xs font-medium">History</span>
+        </a>
+        <a href="driver-profile.html" class="flex flex-col items-center text-gray-400 hover:text-white">
+            <svg class="w-6 h-6 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+            </svg>
+            <span class="text-xs font-medium">Profile</span>
+        </a>
+    </nav>
+
+</body>
+
+</html>

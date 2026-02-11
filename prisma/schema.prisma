@@ -1,0 +1,250 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Enums
+enum Role {
+  SUPER_ADMIN
+  STORE_ADMIN
+  DRIVER
+  CUSTOMER
+}
+
+enum StoreStatus {
+  PENDING
+  ACTIVE
+  SUSPENDED
+}
+
+enum OrderStatus {
+  PENDING         // Created, not paid/confirmed
+  PAID            // Payment successful
+  ACCEPTED        // Store accepted order
+  REJECTED        // Store rejected
+  ASSIGNED        // Driver assigned
+  PICKED_UP       // Driver has cylinder
+  IN_TRANSIT      // On the way
+  DELIVERED       // Complete
+  CANCELLED       // Customer cancelled
+}
+
+enum PaymentStatus {
+  PENDING
+  COMPLETED
+  FAILED
+  REFUNDED
+}
+
+enum PaymentMethod {
+  MPESA
+  AIRTEL_MONEY
+  WALLET
+}
+
+enum CylinderSize {
+  K6   // 6kg
+  K13  // 13kg
+  K50  // 50kg
+  ACC  // Accessories like hose, regulator
+}
+
+enum TransactionType {
+  DEPOSIT
+  WITHDRAWAL
+  PAYMENT_IN       // Money coming in from order
+  PAYMENT_OUT      // Money going out (payment to specific entity)
+  COMMISSION       // Platform fee
+  REFUND
+}
+
+enum TransactionStatus {
+  PENDING
+  COMPLETED
+  FAILED
+}
+
+// Models
+
+model User {
+  id        String   @id @default(cuid())
+  phone     String   @unique
+  email     String?  // Optional fallback
+  name      String?
+  role      Role     @default(CUSTOMER)
+  
+  // Auth fields (for simple passwordless/OTP, these might handle session tokens or similar)
+  // implementing basic session/verification codes here if not using external auth provider wholly
+  otpHash   String?
+  otpExpiry DateTime?
+
+  // Relations
+  wallet    Wallet?
+  
+  // Role specific relations
+  store     Store?   @relation("StoreOwner") // If STORE_ADMIN
+  driver    Driver?  // If DRIVER
+  
+  orders    Order[]  // As Customer
+  reviews   Review[]
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Store {
+  id          String      @id @default(cuid())
+  name        String
+  description String?
+  latitude    Float
+  longitude   Float
+  address     String?
+  status      StoreStatus @default(PENDING)
+  
+  ownerId     String      @unique
+  owner       User        @relation("StoreOwner", fields: [ownerId], references: [id])
+  
+  products    Product[]
+  orders      Order[]
+  wallet      Wallet?
+  drivers     Driver[]    @relation("StoreDrivers") // Drivers attached to this store
+
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+}
+
+model Driver {
+  id          String   @id @default(cuid())
+  userId      String   @unique
+  user        User     @relation(fields: [userId], references: [id])
+  
+  storeId     String?
+  store       Store?   @relation("StoreDrivers", fields: [storeId], references: [id])
+  
+  isAvailable Boolean  @default(false)
+  currentLat  Float?
+  currentLng  Float?
+  
+  deliveries  Order[]  @relation("DriverOrders")
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Wallet {
+  id          String        @id @default(cuid())
+  balance     Decimal       @default(0.00) @db.Decimal(10, 2)
+  currency    String        @default("KES")
+  
+  userId      String?       @unique
+  user        User?         @relation(fields: [userId], references: [id])
+  
+  storeId     String?       @unique
+  store       Store?        @relation(fields: [storeId], references: [id])
+  
+  transactions Transaction[]
+
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+}
+
+model Transaction {
+  id          String            @id @default(cuid())
+  walletId    String
+  wallet      Wallet            @relation(fields: [walletId], references: [id])
+  
+  amount      Decimal           @db.Decimal(10, 2)
+  type        TransactionType
+  status      TransactionStatus @default(PENDING)
+  referenceId String?           // e.g., Order ID or MPESA Transaction ID
+  description String?
+  
+  createdAt   DateTime          @default(now())
+}
+
+model Product {
+  id          String       @id @default(cuid())
+  name        String
+  description String?
+  type        CylinderSize
+  price       Decimal      @db.Decimal(10, 2)
+  inStock     Boolean      @default(true)
+  imageUrl    String?
+  
+  storeId     String
+  store       Store        @relation(fields: [storeId], references: [id])
+  
+  orderItems  OrderItem[]
+
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+}
+
+model Order {
+  id              String        @id @default(cuid())
+  shortRef        String        @unique // Human readable short code e.g. "ORD-1234"
+  
+  customerId      String
+  customer        User          @relation(fields: [customerId], references: [id])
+  
+  storeId         String
+  store           Store         @relation(fields: [storeId], references: [id])
+  
+  driverId        String?
+  driver          Driver?       @relation("DriverOrders", fields: [driverId], references: [id])
+  
+  status          OrderStatus   @default(PENDING)
+  
+  paymentStatus   PaymentStatus @default(PENDING)
+  paymentMethod   PaymentMethod @default(MPESA)
+  
+  // Financials
+  subTotal        Decimal       @db.Decimal(10, 2)
+  deliveryFee     Decimal       @db.Decimal(10, 2)
+  serviceFee      Decimal       @default(0) @db.Decimal(10, 2) // Platform commission
+  totalAmount     Decimal       @db.Decimal(10, 2)
+  
+  // Location Snapshot
+  deliveryLat     Float
+  deliveryLng     Float
+  deliveryAddress String?
+  
+  items           OrderItem[]
+  
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+}
+
+model OrderItem {
+  id        String   @id @default(cuid())
+  orderId   String
+  order     Order    @relation(fields: [orderId], references: [id])
+  
+  productId String
+  product   Product  @relation(fields: [productId], references: [id])
+  
+  quantity  Int
+  price     Decimal  @db.Decimal(10, 2) // Price at time of order
+}
+
+model Review {
+  id        String   @id @default(cuid())
+  rating    Int      @default(5) // 1-5
+  comment   String?
+  
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  
+  // Could review Store or Driver
+  // For simplicity MVP: Review Store
+  storeId   String? // Optional if we want to expand
+  
+  createdAt DateTime @default(now())
+}

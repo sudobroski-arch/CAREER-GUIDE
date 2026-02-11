@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GasChap - Orders</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 text-gray-900 pb-20">
+
+    <header class="bg-white shadow-sm p-4 sticky top-0 z-10">
+        <h1 class="text-xl font-bold">Your Orders</h1>
+    </header>
+
+    <main class="p-4 space-y-4">
+
+        <!-- Active Order -->
+        <a href="order-tracking.html" class="block">
+            <div class="bg-white p-4 rounded-xl shadow-md border-l-4 border-orange-500">
+                <div class="flex justify-between items-start mb-2">
+                    <span class="bg-orange-100 text-orange-700 text-xs px-2 py-0.5 rounded font-bold">IN PROGRESS</span>
+                    <span class="text-xs text-gray-400">Today, 2:15 PM</span>
+                </div>
+                <h3 class="font-bold text-gray-900">Total Energies - Westlands</h3>
+                <p class="text-sm text-gray-500">1x 13kg Pro-Gas Refill</p>
+                <div class="mt-3 flex justify-between items-end">
+                    <span class="font-bold">KES 2,600</span>
+                    <span class="text-blue-600 text-sm font-medium hover:underline">Track &rarr;</span>
+                </div>
+            </div>
+        </a>
+
+        <!-- Past Order -->
+        <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100 opacity-75">
+            <div class="flex justify-between items-start mb-2">
+                <span class="bg-green-100 text-green-700 text-xs px-2 py-0.5 rounded font-bold">DELIVERED</span>
+                <span class="text-xs text-gray-400">12 Jan, 4:30 PM</span>
+            </div>
+            <h3 class="font-bold text-gray-900">Ola Energy - Kilimani</h3>
+            <p class="text-sm text-gray-500">1x 6kg Refill</p>
+            <div class="mt-3 flex justify-between items-end">
+                <span class="font-bold">KES 1,150</span>
+                <button
+                    class="text-gray-900 text-sm font-medium border border-gray-200 px-3 py-1 rounded hover:bg-gray-50">Reorder</button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Bottom Nav -->
+    <nav class="fixed bottom-0 w-full bg-white border-t border-gray-200 flex justify-around py-3 pb-safe">
+        <a href="customer-app.html" class="flex flex-col items-center text-gray-400 text-sm hover:text-orange-600">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6">
+                </path>
+            </svg>
+            <span class="text-[10px] font-medium mt-1">Home</span>
+        </a>
+        <a href="customer-orders.html" class="flex flex-col items-center text-orange-600">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10">
+                </path>
+            </svg>
+            <span class="text-[10px] font-medium mt-1">Orders</span>
+        </a>
+        <a href="customer-wallet.html" class="flex flex-col items-center text-gray-400 text-sm hover:text-orange-600">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path>
+            </svg>
+            <span class="text-[10px] font-medium mt-1">Wallet</span>
+        </a>
+        <a href="customer-profile.html" class="flex flex-col items-center text-gray-400 text-sm hover:text-orange-600">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+            </svg>
+            <span class="text-[10px] font-medium mt-1">Profile</span>
+        </a>
+    </nav>
+
+</body>
+
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GasChap - Store Analytics</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 min-h-screen flex">
+
+    <!-- Sidebar (Same as Dashboard) -->
+    <aside class="w-64 bg-gray-900 text-white hidden md:flex flex-col fixed h-full z-30">
+        <div class="h-16 flex items-center px-6 border-b border-gray-800">
+            <div class="flex items-center space-x-2">
+                <div class="bg-orange-500 p-1.5 rounded-lg">
+                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                    </svg>
+                </div>
+                <span class="font-bold text-lg tracking-tight">GasChap <span
+                        class="text-xs font-normal opacity-50">Store</span></span>
+            </div>
+        </div>
+        <nav class="flex-1 px-4 py-6 space-y-1">
+            <a href="store-dashboard.html"
+                class="flex items-center px-4 py-3 text-gray-400 hover:bg-gray-800 hover:text-white rounded-lg group transition-colors">
+                <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z">
+                    </path>
+                </svg>
+                <span class="font-medium">Dashboard</span>
+            </a>
+            <a href="store-analytics.html"
+                class="flex items-center px-4 py-3 bg-gray-800 text-white rounded-lg group transition-colors">
+                <svg class="w-5 h-5 mr-3 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z">
+                    </path>
+                </svg>
+                <span class="font-medium">Analytics</span>
+            </a>
+            <!-- Other Links... -->
+            <a href="store-dashboard.html"
+                class="mt-4 flex items-center px-4 text-xs text-gray-500 hover:text-white">&larr; Back to Dashboard</a>
+        </nav>
+    </aside>
+
+    <!-- Content -->
+    <div class="flex-1 md:ml-64 p-8">
+        <h2 class="text-2xl font-bold text-gray-900 mb-6">Business Analytics</h2>
+
+        <!-- Key Metrics -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                <p class="text-sm font-medium text-gray-500">Total Revenue (Month)</p>
+                <p class="text-3xl font-bold text-gray-900 mt-2">KES 142,500</p>
+                <div class="mt-4 flex items-center text-sm text-green-600">
+                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                    </svg>
+                    <span>+24.5% Growth</span>
+                </div>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                <p class="text-sm font-medium text-gray-500">Average Order Value</p>
+                <p class="text-3xl font-bold text-gray-900 mt-2">KES 2,150</p>
+                <div class="mt-4 flex items-center text-sm text-gray-400">
+                    <span>Stable vs last month</span>
+                </div>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                <p class="text-sm font-medium text-gray-500">Repeat Customers</p>
+                <p class="text-3xl font-bold text-gray-900 mt-2">68%</p>
+                <div class="mt-4 flex items-center text-sm text-green-600">
+                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                    </svg>
+                    <span>+5% Retention</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Row -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                <h3 class="font-bold text-gray-900 mb-4">Revenue History</h3>
+                <canvas id="revenueChart" height="200"></canvas>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                <h3 class="font-bold text-gray-900 mb-4">Sales by Product Type</h3>
+                <div class="h-64 flex justify-center">
+                    <canvas id="productChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Insights Table -->
+        <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+            <div class="px-6 py-4 border-b border-gray-200">
+                <h3 class="font-bold text-gray-900">Top Performing Products</h3>
+            </div>
+            <table class="w-full text-sm text-left">
+                <thead class="bg-gray-50 text-gray-500">
+                    <tr>
+                        <th class="px-6 py-3 font-medium">Product</th>
+                        <th class="px-6 py-3 font-medium">Units Sold</th>
+                        <th class="px-6 py-3 font-medium">Revenue</th>
+                        <th class="px-6 py-3 font-medium">Trend</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100">
+                    <tr>
+                        <td class="px-6 py-4">Total 6kg Refill</td>
+                        <td class="px-6 py-4">420</td>
+                        <td class="px-6 py-4">KES 399,000</td>
+                        <td class="px-6 py-4 text-green-600">↑ High</td>
+                    </tr>
+                    <tr>
+                        <td class="px-6 py-4">K-Gas 13kg Refill</td>
+                        <td class="px-6 py-4">120</td>
+                        <td class="px-6 py-4">KES 288,000</td>
+                        <td class="px-6 py-4 text-yellow-600">→ Stable</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // Revenue Chart
+        const ctxRev = document.getElementById('revenueChart').getContext('2d');
+        new Chart(ctxRev, {
+            type: 'line',
+            data: {
+                labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                datasets: [{
+                    label: 'Revenue (KES)',
+                    data: [12000, 19000, 15000, 22000, 24000, 32000, 28000],
+                    borderColor: '#f97316',
+                    backgroundColor: 'rgba(249, 115, 22, 0.1)',
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: { responsiveness: true, plugins: { legend: { display: false } } }
+        });
+
+        // Product Chart
+        const ctxProd = document.getElementById('productChart').getContext('2d');
+        new Chart(ctxProd, {
+            type: 'doughnut',
+            data: {
+                labels: ['6kg Refill', '13kg Refill', 'Accessories', 'New Cylinder'],
+                datasets: [{
+                    data: [55, 30, 10, 5],
+                    backgroundColor: ['#f97316', '#3b82f6', '#10b981', '#6b7280']
+                }]
+            },
+            options: { responsiveness: true }
+        });
+    </script>
+</body>
+
+</html>

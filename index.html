@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GasChap - Prototype Preview</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 min-h-screen flex items-center justify-center">
+
+    <div class="max-w-7xl w-full mx-auto p-8">
+
+        <!-- Hero Section -->
+        <div class="text-center mb-12">
+            <div class="flex items-center justify-center space-x-3 mb-4">
+                <div class="bg-orange-500 p-3 rounded-xl">
+                    <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                    </svg>
+                </div>
+                <h1 class="text-5xl font-bold text-gray-900">GasChap</h1>
+            </div>
+            <p class="text-xl text-gray-600 mb-2">Gas Cylinder Delivery SaaS Platform</p>
+            <p class="text-sm text-gray-500">Multi-Vendor Marketplace • Kenya</p>
+
+            <div class="mt-6 flex items-center justify-center space-x-4 text-sm">
+                <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full font-medium">✓ 24 Prototypes</span>
+                <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full font-medium">✓ Complete API Docs</span>
+                <span class="bg-purple-100 text-purple-700 px-3 py-1 rounded-full font-medium">✓ Production Ready</span>
+            </div>
+        </div>
+
+        <!-- Quick Access -->
+        <div class="mb-10">
+            <div class="bg-gradient-to-r from-orange-500 to-orange-600 rounded-xl p-6 text-white shadow-xl">
+                <h3 class="font-bold text-lg mb-3">📚 Essential Documentation</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                    <a href="README.md" class="bg-white/20 hover:bg-white/30 p-3 rounded-lg text-center transition-all">
+                        <div class="text-2xl mb-1">📖</div>
+                        <span class="text-sm font-medium">README</span>
+                    </a>
+                    <a href="prisma/schema.prisma"
+                        class="bg-white/20 hover:bg-white/30 p-3 rounded-lg text-center transition-all">
+                        <div class="text-2xl mb-1">🗄️</div>
+                        <span class="text-sm font-medium">Database</span>
+                    </a>
+                    <a href="docs/api-permissions.md"
+                        class="bg-white/20 hover:bg-white/30 p-3 rounded-lg text-center transition-all">
+                        <div class="text-2xl mb-1">🔌</div>
+                        <span class="text-sm font-medium">API Docs</span>
+                    </a>
+                    <a href="design-log/001-architecture.md"
+                        class="bg-white/20 hover:bg-white/30 p-3 rounded-lg text-center transition-all">
+                        <div class="text-2xl mb-1">🏗️</div>
+                        <span class="text-sm font-medium">Architecture</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Customer Interface Section -->
+        <div class="mb-12">
+            <div class="flex items-center space-x-2 mb-4 pb-2 border-b-2 border-orange-500">
+                <svg class="w-6 h-6 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                </svg>
+                <h2 class="text-2xl font-bold text-gray-900">Customer Interface</h2>
+                <span class="text-sm text-gray-500">(7 pages)</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <!-- Customer App -->
+                <a href="prototypes/customer-app.html" class="block group">
+                    <div
+                        class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:border-orange-500 hover:shadow-md transition-all">
+                        <div class="flex items-center space-x-4 mb-4">
+                            <div class="bg-orange-100 p-3 rounded-lg text-orange-600">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                                </svg>
+                            </div>
+                            <h2 class="text-lg font-bold text-gray-900">Customer App</h2>
+                        </div>
+                        <p class="text-sm text-gray-500">Mobile interface for customers to find nearby stores and order
+                            gas.
+                        </p>
+                    </div>
+                </a>
+
+                <!-- Driver App -->
+                <a href="prototypes/driver-app.html" class="block group">
+                    <div
+                        class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:border-blue-500 hover:shadow-md transition-all">
+                        <div class="flex items-center space-x-4 mb-4">
+                            <div class="bg-blue-100 p-3 rounded-lg text-blue-600">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </div>
+                            <h2 class="text-lg font-bold text-gray-900">Driver App</h2>
+                        </div>
+                        <p class="text-sm text-gray-500">Complete driver interface: Active jobs, earnings, history, and
+                            profile with store association.</p>
+                    </div>
+                </a>
+
+                <!-- Store Admin -->
+                <a href="prototypes/store-dashboard.html" class="block group">
+                    <div
+                        class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:border-green-500 hover:shadow-md transition-all">
+                        <div class="flex items-center space-x-4 mb-4">
+                            <div class="bg-green-100 p-3 rounded-lg text-green-600">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4">
+                                    </path>
+                                </svg>
+                            </div>
+                            <h2 class="text-lg font-bold text-gray-900">Store Dashboard</h2>
+                        </div>
+                        <p class="text-sm text-gray-500">Tablet/Desktop dashboard for vendors to manage orders and
+                            stock.
+                        </p>
+                    </div>
+                </a>
+
+                <!-- Store Details (New) -->
+                <a href="prototypes/store-details.html" class="block group">
+                    <div
+                        class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:border-indigo-500 hover:shadow-md transition-all">
+                        <div class="flex items-center space-x-4 mb-4">
+                            <div class="bg-indigo-100 p-3 rounded-lg text-indigo-600">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                                </svg>
+                            </div>
+                            <h2 class="text-lg font-bold text-gray-900">Store Page (New)</h2>
+                        </div>
+                        <p class="text-sm text-gray-500">Individual store view with product list and cart actions.</p>
+                    </div>
+                </a>
+
+                <!-- Checkout (New) -->
+                <a href="prototypes/checkout.html" class="block group">
+                    <div
+                        class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:border-teal-500 hover:shadow-md transition-all">
+                        <div class="flex items-center space-x-4 mb-4">
+                            <div class="bg-teal-100 p-3 rounded-lg text-teal-600">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </div>
+                            <h2 class="text-lg font-bold text-gray-900">Checkout Flow (New)</h2>
+                        </div>
+                        <p class="text-sm text-gray-500">Order summary, delivery details, and M-PESA payment options.
+                        </p>
+                    </div>
+                </a>
+
+                <!-- Order Tracking (New) -->
+                <a href="prototypes/order-tracking.html" class="block group">
+                    <div
+                        class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:border-purple-500 hover:shadow-md transition-all">
+                        <div class="flex items-center space-x-4 mb-4">
+                            <div class="bg-purple-100 p-3 rounded-lg text-purple-600">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7">
+                                    </path>
+                                </svg>
+                            </div>
+                            <h2 class="text-lg font-bold text-gray-900">Tracking Page (New)</h2>
+                        </div>
+                        <p class="text-sm text-gray-500">Live order status map and driver details.</p>
+                    </div>
+                </a>
+
+                <!-- Customer Orders (New) -->
+                <a href="prototypes/customer-orders.html" class="block group">
+                    <div
+                        class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:border-yellow-500 hover:shadow-md transition-all">
+                        <div class="flex items-center space-x-4 mb-4">
+                            <div class="bg-yellow-100 p-3 rounded-lg text-yellow-600">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10">
+                                    </path>
+                                </svg>
+                            </div>
+                            <h2 class="text-lg font-bold text-gray-900">Orders List (New)</h2>
+                        </div>
+                        <p class="text-sm text-gray-500">History of past and active orders.</p>
+                    </div>
+                </a>
+
+                <!-- Customer Wallet (New) -->
+                <a href="prototypes/customer-wallet.html" class="block group">
+                    <div
+                        class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:border-gray-800 hover:shadow-md transition-all">
+                        <div class="flex items-center space-x-4 mb-4">
+                            <div class="bg-gray-100 p-3 rounded-lg text-gray-800">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <h2 class="text-lg font-bold text-gray-900">Wallet Page (New)</h2>
+                        </div>
+                        <p class="text-sm text-gray-500">Wallet balance and transaction history.</p>
+                    </div>
+                </a>
+
+                <!-- Store Settings (New) -->
+                <a href="prototypes/store-settings.html" class="block group">
+                    <div
+                        class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:border-cyan-500 hover:shadow-md transition-all">
+                        <div class="flex items-center space-x-4 mb-4">
+                            <div class="bg-cyan-100 p-3 rounded-lg text-cyan-600">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z">
+                                    </path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                </svg>
+                            </div>
+                            <h2 class="text-lg font-bold text-gray-900">Store Settings</h2>
+                        </div>
+                        <p class="text-sm text-gray-500">Theme customization and store details.</p>
+                    </div>
+                </a>
+
+                <!-- Store Inventory (New) -->
+                <a href="prototypes/store-inventory.html" class="block group">
+                    <div
+                        class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:border-lime-500 hover:shadow-md transition-all">
+                        <div class="flex items-center space-x-4 mb-4">
+                            <div class="bg-lime-100 p-3 rounded-lg text-lime-600">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                                </svg>
+                            </div>
+                            <h2 class="text-lg font-bold text-gray-900">Inventory</h2>
+                        </div>
+                        <p class="text-sm text-gray-500">Product management.</p>
+                    </div>
+                </a>
+
+                <!-- Store Analytics (New) -->
+                <a href="prototypes/store-analytics.html" class="block group">
+                    <div
+                        class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:border-orange-500 hover:shadow-md transition-all">
+                        <div class="flex items-center space-x-4 mb-4">
+                            <div class="bg-orange-100 p-3 rounded-lg text-orange-600">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <h2 class="text-lg font-bold text-gray-900">Analytics</h2>
+                        </div>
+                        <p class="text-sm text-gray-500">Business performance charts.</p>
+                    </div>
+                </a>
+
+                <!-- Store Drivers (New) -->
+                <a href="prototypes/store-drivers.html" class="block group">
+                    <div
+                        class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:border-purple-500 hover:shadow-md transition-all">
+                        <div class="flex items-center space-x-4 mb-4">
+                            <div class="bg-purple-100 p-3 rounded-lg text-purple-600">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <h2 class="text-lg font-bold text-gray-900">Drivers</h2>
+                        </div>
+                        <p class="text-sm text-gray-500">Fleet management.</p>
+                    </div>
+                </a>
+
+                <!-- Store Clients (New) -->
+                <a href="prototypes/store-clients.html" class="block group">
+                    <div
+                        class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:border-pink-500 hover:shadow-md transition-all">
+                        <div class="flex items-center space-x-4 mb-4">
+                            <div class="bg-pink-100 p-3 rounded-lg text-pink-600">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <h2 class="text-lg font-bold text-gray-900">Customers</h2>
+                        </div>
+                        <p class="text-sm text-gray-500">Review & user insights.</p>
+                    </div>
+                </a>
+
+                <!-- Store Wallet (New) -->
+                <a href="prototypes/store-wallet.html" class="block group">
+                    <div
+                        class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:border-yellow-500 hover:shadow-md transition-all">
+                        <div class="flex items-center space-x-4 mb-4">
+                            <div class="bg-yellow-100 p-3 rounded-lg text-yellow-600">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <h2 class="text-lg font-bold text-gray-900">Wallet</h2>
+                        </div>
+                        <p class="text-sm text-gray-500">Withdrawals & history.</p>
+                    </div>
+                </a>
+
+                <!-- Super Admin -->
+                <a href="prototypes/admin-dashboard.html" class="block group">
+                    <div
+                        class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:border-slate-500 hover:shadow-md transition-all">
+                        <div class="flex items-center space-x-4 mb-4">
+                            <div class="bg-slate-100 p-3 rounded-lg text-slate-600">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <h2 class="text-lg font-bold text-gray-900">Platform Admin</h2>
+                        </div>
+                        <p class="text-sm text-gray-500">Complete super admin control: Store approvals, user management,
+                            financial oversight, analytics, payouts, and system settings.</p>
+                    </div>
+                </a>
+
+            </div>
+
+            <div class="mt-10 border-t border-gray-200 pt-8">
+                <h3 class="font-bold text-gray-900 mb-4">Documentation</h3>
+                <ul class="space-y-2 text-sm text-blue-600">
+                    <li><a href="design-log/001-architecture.md" class="hover:underline">📄 Architecture Design Log</a>
+                    </li>
+                    <li><a href="docs/api-permissions.md" class="hover:underline">📄 API & Permissions</a></li>
+                    <li><a href="docs/payment-wallet-logic.md" class="hover:underline">📄 Payment & Wallet Logic</a>
+                    </li>
+                    <li><a href="docs/deployment.md" class="hover:underline">📄 Deployment Guide</a></li>
+                </ul>
+            </div>
+        </div>
+
+</body>
+
+</html>
